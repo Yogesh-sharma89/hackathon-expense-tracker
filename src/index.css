@@ -1,0 +1,85 @@
+@import "tailwindcss";
+
+/* Tailwind v4 is CSS-first: no tailwind.config.js. All theme tokens
+   (colors, fonts, radii, shadows) are declared below in @theme, and dark
+   mode is driven by a `.dark` class on <html> (toggled in useTheme.js)
+   rather than the OS-only `prefers-color-scheme` default. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+
+  /* Custom palette — deliberately not the cream/terracotta or pure-black/acid-green defaults. */
+  --color-ink-950: #0b0e14;
+  --color-ink-900: #11151f;
+  --color-ink-800: #171c29;
+  --color-ink-700: #212736;
+  --color-ink-600: #2c3244;
+
+  --color-mist-50: #f6f7fb;
+  --color-mist-100: #eef0f7;
+  --color-mist-200: #e2e5f0;
+  --color-mist-400: #9ba1b5;
+  --color-mist-500: #6e7488;
+
+  --color-violet-400: #8b85f4;
+  --color-violet-500: #6c63f2;
+  --color-violet-600: #564fdb;
+
+  --color-mint-400: #3ed9b6;
+  --color-mint-500: #20c29a;
+
+  --color-coral-400: #ff8c7a;
+  --color-coral-500: #f5624a;
+
+  --color-amber-400: #ffc65c;
+  --color-amber-500: #f5a623;
+
+  --radius-xl2: 1.25rem;
+
+  --shadow-soft: 0 2px 10px -2px rgba(17, 21, 31, 0.06), 0 8px 24px -8px rgba(17, 21, 31, 0.08);
+  --shadow-glow: 0 0 0 1px rgba(108, 99, 242, 0.15), 0 8px 30px -8px rgba(108, 99, 242, 0.35);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-mist-50 text-ink-900 dark:bg-ink-950 dark:text-mist-100 font-body antialiased transition-colors duration-300;
+}
+
+/* Respect users who've asked for reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+/* Slim, unobtrusive scrollbar that fits the design */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-thumb {
+  @apply bg-mist-200 dark:bg-ink-600 rounded-full;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Visible keyboard focus ring everywhere, per accessibility floor */
+:focus-visible {
+  outline: 2px solid #6c63f2;
+  outline-offset: 2px;
+}
+
+.card {
+  @apply bg-white dark:bg-ink-900 border border-mist-200/70 dark:border-ink-700/70 rounded-xl2 shadow-soft;
+}
