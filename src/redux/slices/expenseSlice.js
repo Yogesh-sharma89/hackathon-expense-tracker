@@ -29,8 +29,7 @@ const expenseSlice = createSlice({
   name: 'expenses',
   initialState,
   reducers: {
-    // Simulates an initial fetch — flips `loading` on, the component below
-    // flips it off again after a short delay to demonstrate the skeleton UI.
+    
     setLoading: (state, action) => {
       state.loading = action.payload
     },

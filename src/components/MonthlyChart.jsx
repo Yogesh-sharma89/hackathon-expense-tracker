@@ -23,6 +23,7 @@ export default function MonthlyChart() {
   const loading = useSelector((state) => state.expenses.loading)
 
   const data = useMemo(() => getMonthlyTotals(expenses, 6), [expenses])
+  
   const hasData = data.some((d) => d.total > 0)
 
   if (loading) return <SkeletonChart />

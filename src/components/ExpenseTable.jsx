@@ -51,7 +51,7 @@ export default function ExpenseTable() {
       </div>
 
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] text-left">
+        <table className="w-full min-w-160 text-left">
           <thead>
             <tr className="border-b border-mist-100 text-xs uppercase tracking-wide text-mist-400 dark:border-ink-700">
               <th className="px-4 py-3 font-medium">Title</th>

@@ -1,6 +1,7 @@
 import React, { lazy, Suspense } from 'react'
 import { createBrowserRouter, RouterProvider } from 'react-router'
 import MainLayout from '../layout/MainLayout'
+import GlobalLoader from '../components/GlobalLoader';
 
 
 
@@ -19,13 +20,13 @@ const AppRoutes = () => {
             children: [
                 {
                     index: true,
-                    element: <Suspense fallback={<h1>Loading...</h1>}>
+                    element: <Suspense fallback={<GlobalLoader/>}>
                         <Dashbaord />
                     </Suspense>
                 },
                 {
                     path: "expenses",
-                    element: <Suspense fallback={<h1>Loading...</h1>}>
+                    element: <Suspense fallback={<GlobalLoader label='Loading your expenses'/>}>
                         <Expenses />
                     </Suspense>
                 },
